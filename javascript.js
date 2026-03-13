@@ -21,7 +21,9 @@ function createGrid()
         {
             const itemDiv=document.createElement('div');
             itemDiv.classList.add('item');
+            itemDiv.style.opacity=0;
             rowDiv.appendChild(itemDiv);
+            
         }
     }
 }
@@ -43,6 +45,9 @@ containerGrid.addEventListener("mouseover", function (e) {
     const b = generateRandomInteger(0, 250);
 
     e.target.style.background = `rgb(${r}, ${g}, ${b})`;
+
+    //make colors 10% more vivid the more mouse moves over this grid item
+    e.target.style.opacity = parseFloat(e.target.style.opacity) + 0.1;;
 });
 
 function getGridSize()
