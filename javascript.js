@@ -1,15 +1,18 @@
+//The width and height of the grid. Eg if it is 16 then dimensions of grid are 16x16
+let size=16;
+
 const containerGrid=document.querySelector('.container');
 
-//append 16 row divs to the container
-for (i=0; i<16; i++)
+//append row divs to the container
+for (i=0; i<size; i++)
 {
     const rowDiv = document.createElement('div');
     rowDiv.classList.add('row');
 
     containerGrid.appendChild(rowDiv);
 
-    //each row div contains 16 items
-    for (j=0; j<16; j++)
+    //each row div contains items that can be recolored
+    for (j=0; j<size; j++)
     {
         const itemDiv=document.createElement('div');
         itemDiv.classList.add('item');
