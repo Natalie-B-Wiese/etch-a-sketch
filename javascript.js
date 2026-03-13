@@ -26,10 +26,23 @@ function createGrid()
     }
 }
 
+//Generate a random number between min (inclusive) and max (exclusive)
+function generateRandomInteger(min, max)
+{
+    const randomFloat = Math.random();
+    const randomInteger=Math.round((randomFloat*max)+min);
+    return randomInteger;
+}
 
 /* mouseover bubbles, so the children (div items) is what changes color */
 containerGrid.addEventListener("mouseover", function (e) {
-  e.target.style.background = "black";
+    
+    //set the item to a random rgb color
+    const r = generateRandomInteger(0, 250);
+    const g = generateRandomInteger(0, 250);
+    const b = generateRandomInteger(0, 250);
+
+    e.target.style.background = `rgb(${r}, ${g}, ${b})`;
 });
 
 function getGridSize()
