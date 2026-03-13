@@ -1,0 +1,27 @@
+.container
+{
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: stretch;
+
+    /* Container is square and div width height dimensions (16x16) are equal so all div items are also square */
+    height: 500px;
+    width: 500px;
+}
+
+.row
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: stretch;
+    align-items: stretch;
+    flex: 1;
+}
+
+.item
+{
+    border: 1px solid black;
+    flex: 1;
+}
