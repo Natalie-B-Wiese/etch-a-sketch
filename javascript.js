@@ -2,25 +2,54 @@
 let size=16;
 
 const containerGrid=document.querySelector('.container');
+const setSizeBtn=document.querySelector('#setSize');
 
-//append row divs to the container
-for (i=0; i<size; i++)
+createGrid();
+
+function createGrid()
 {
-    const rowDiv = document.createElement('div');
-    rowDiv.classList.add('row');
-
-    containerGrid.appendChild(rowDiv);
-
-    //each row div contains items that can be recolored
-    for (j=0; j<size; j++)
+    //append row divs to the container
+    for (i=0; i<size; i++)
     {
-        const itemDiv=document.createElement('div');
-        itemDiv.classList.add('item');
-        rowDiv.appendChild(itemDiv);
+        const rowDiv = document.createElement('div');
+        rowDiv.classList.add('row');
+
+        containerGrid.appendChild(rowDiv);
+
+        //each row div contains items that can be recolored
+        for (j=0; j<size; j++)
+        {
+            const itemDiv=document.createElement('div');
+            itemDiv.classList.add('item');
+            rowDiv.appendChild(itemDiv);
+        }
     }
 }
+
 
 /* mouseover bubbles, so the children (div items) is what changes color */
 containerGrid.addEventListener("mouseover", function (e) {
   e.target.style.background = "black";
+});
+
+function getGridSize()
+{
+    const answer=prompt("Enter number of squares per side (eg enter 16 to generate a 16x16 grid). Max: 100");
+    return parseInt(answer);
+}
+
+setSizeBtn.addEventListener('click', function() {
+    
+    size=getGridSize();
+
+    //if user entered a valid number
+    if (Number.isNaN(size)==false && size<=100 && size > 0)
+    {
+        // Remove old grid
+        containerGrid.replaceChildren();
+
+        //Generate a new grid
+        createGrid();
+    }
+
 });
